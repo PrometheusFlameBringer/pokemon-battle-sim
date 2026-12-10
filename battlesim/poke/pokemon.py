@@ -1,6 +1,3 @@
-from poke_stats import PokeStats
-from api_connect import PokemonBase, MoveStats
-
 class Pokemon:
     def __init__(self, name, species, level, moves=None):
         self.name = name

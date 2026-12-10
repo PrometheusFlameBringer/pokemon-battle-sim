@@ -7,5 +7,5 @@ def create_app():
     @app.route("/")
     def main():
         return render_template("index.html")
-  
+    
     return app

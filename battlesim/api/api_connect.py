@@ -1,6 +1,30 @@
 import requests, os, json
 
-class PokemonBase:
+class APIConnect:
+    def __init__(self,data_dir):
+        self.data_dir = data_dir
+
+    def set_path(self, filename):
+        if not filename.endswith(".json"):
+            filename += ".json"
+        return os.path.join(self.data_dir,filename)
+    
+    def set_file(self, filename):
+        filename = self.set_path(filename)
+
+        if os.path.exists(filename):
+            with open(filename, "r", encoding="utf-8") as f:
+                return json.load(f)
+        else:
+            with open(filename, "w") as f:
+                json.dump({}, f)
+            return {}
+
+    def save(self,filename,info):
+        with open(filename, "w") as f:
+            json.dump(info, f)
+
+class PokemonBase(APIConnect):
     def __init__(self,species:str):
         self.species = species.lower()
         self.battleset = {}
@@ -15,19 +39,6 @@ class PokemonBase:
         self.moveset = self.set_file("moves_base.json")
         self.abilityset = self.set_file("abilities_base.json")
         self.spriteset = self.set_file("sprites_base.json")
-    
-    def set_file(self, filename):
-        if os.path.exists(filename):
-            with open(filename, "r") as f:
-                return json.load(f)
-        else:
-            with open(filename, "w") as f:
-                json.dump({}, f)
-            return {}
-
-    def save(self,filename,info):
-        with open(filename, "w") as f:
-            json.dump(info, f)
 
     def set_vars(self):
         self.battleset = self.battleset[self.species]
@@ -86,7 +97,7 @@ class PokemonBase:
     def get_types(self):
         return self.battleset["types"]
 
-class MoveStats:
+class MoveStats(APIConnect):
     def __init__(self, move:str, user):
         self.move = move.lower()
         self.moveset = None
@@ -95,19 +106,7 @@ class MoveStats:
             self.connect()
 
     def backup(self):
-            filename = "moves.json"
-            if os.path.exists(filename):
-                with open(filename, "r") as f:
-                    self.moveset = json.load(f)
-            else:
-                self.moveset = {}
-                with open(filename, "w") as f:
-                    json.dump(self.moveset, f)
-
-    def save(self):
-        filename = "moves.json"
-        with open(filename, "w") as f:
-            json.dump(self.moveset, f)
+        self.moveset = self.set_file("moves.json")
 
     def connect(self):
         if self.move in self.moveset:
@@ -133,7 +132,7 @@ class MoveStats:
                 'priority': data['priority'],
                 'description': self.get_move_desc(data['flavor_text_entries'])
             }
-            self.save()
+            self.save("moves.json",self.moveset)
         else:
             raise Exception(f"Failed to fetch data for move {self.move}. Status code: {response.status_code}")
         self.moveset = self.moveset[self.move]

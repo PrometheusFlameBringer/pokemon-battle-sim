@@ -1,4 +1,3 @@
-from damage import Damage
 import random
 
 class Stage:
