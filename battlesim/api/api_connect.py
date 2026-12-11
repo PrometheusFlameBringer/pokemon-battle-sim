@@ -25,7 +25,8 @@ class APIConnect:
             json.dump(info, f)
 
 class PokemonBase(APIConnect):
-    def __init__(self,species:str):
+    def __init__(self,species:str,data_dir):
+        super.__init__(data_dir)
         self.species = species.lower()
         self.battleset = {}
         self.moveset = {}

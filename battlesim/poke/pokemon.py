@@ -1,7 +1,9 @@
+from poke_stats import PokeStats
+
 class Pokemon:
-    def __init__(self, name, species, level, moves=None):
+    def __init__(self, species, level, name = "", moves=None):
         self.name = name
-        self.species = PokemonBase(species)
+        self.species = species
         self.level = level
         self.type1 = None
         self.type2 = None
@@ -111,11 +113,10 @@ class Pokemon:
             print("Invalid input please try again")
             stat = input("Enter stat: ")
         return stat
- 
-    
+
 class Move:
-    def __init__(self, name:str, user:Pokemon, target:Pokemon = None):     
-        self.name = name
+    def __init__(self, stats, user:Pokemon, target:Pokemon = None):     
+        self.stats = stats
         self.poke_type:str
         self.physical:str
         self.power:int
@@ -127,8 +128,7 @@ class Move:
         self.set_move()
 
     def set_move(self):
-        stats = MoveStats(self.name, self.user)
-        self.poke_type,self.physical,self.power,self.accuracy,self.pp,self.priority = stats.get_move_data()
+        self.poke_type,self.physical,self.power,self.accuracy,self.pp,self.priority = self.stats.get_move_data()
 
     def get_name(self):
         return self.name
@@ -183,4 +183,3 @@ class Move:
 
     def set_target(self, x):
         self.target = x
-    

@@ -1,4 +1,5 @@
 import random
+from damage import Damage
 
 class Stage:
     def __init__(self, team1, team2):
