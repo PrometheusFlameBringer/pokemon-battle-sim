@@ -27,13 +27,13 @@ body{
     margin-left: 2vw;
     max-width: 36vw;
     width: 36vw;
-    height: 5vh;
+    height: 2.5vh;
     background-color: red;
     overflow: hidden;
 }
 
 .health_fill{
-    height: 5vh;
+    height: 2.5vh;
     background-color: rgb(0, 179, 0);
 }
 
@@ -60,6 +60,12 @@ img{
 
 #pokemon_b img{
     left: 10vw;
+}
+
+p{
+    margin: 0;
+    margin-top: 1vh;
+    margin-left: 34.5vw;
 }
 
 
