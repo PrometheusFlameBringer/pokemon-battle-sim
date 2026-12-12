@@ -13,12 +13,15 @@ class Pokemon:
     def get_info(self):
         return  {'name':self.name if self.name != "" else self.species.species,
                  'sprite':self.species.spriteset,
-                 'moves':[i.stats.move.title() for i in self.moves]}
+                 'moves':[i.stats.move.title() for i in self.moves],
+                 'max_hp': self.get_maxHP(),
+                 'cur_hp': self.get_currHP()}
     
     #Set base from species
     def set_base(self):
         self.set_stats()
         self.set_types()
+        self.full_heal()
 
     def set_types(self):
         types = self.species.get_types()
@@ -83,7 +86,7 @@ class Pokemon:
         return self.moves
 
     def full_heal(self):
-        self.currHP = self.stats.get_hp()
+        self.currHP = self.get_maxHP()
 
     def dmg (self, damage):
         self.currHP -= damage

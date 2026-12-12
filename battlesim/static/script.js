@@ -8,6 +8,8 @@ async function setPokemon(team, num) {
 
     cont.querySelector('h1').innerHTML = pokeData.name;
     cont.querySelector('img').src = pokeData.sprite;
+    const hp = pokeData.cur_hp/pokeData.max_hp;
+    cont.querySelector('.health_fill').style.setProperty('width', `${hp*100}%`);
     
     if (team === 2) {
         for (let i = 0; i < moves.length; i++) {
