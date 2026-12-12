@@ -5,7 +5,7 @@ def create_app():
     app = Flask(__name__)
 
     data_dir = os.path.join(app.root_path, "data")
-
+    
     @app.route("/")
     def main():
         return render_template("index.html")
@@ -16,13 +16,13 @@ def create_app():
 
     app.register_blueprint(simulator)
 
-    team1,team2 = [Pokemon(PokemonBase("Charmander", data_dir), 100, "Red"), Pokemon(PokemonBase("Rowlet", data_dir), 100, "Green")], [Pokemon(PokemonBase("Squirtle", data_dir), 100, "Blue")]
+    team1,team2 = [Pokemon(PokemonBase("Charmander", data_dir), 100, "Red"), Pokemon(PokemonBase("Bulbasaur", data_dir), 100, "Green")], [Pokemon(PokemonBase("Squirtle", data_dir), 100, "Blue")]
 
     #Team 1: Charmander
     team1[0].add_move(MoveStats, data_dir, "Ember")
     team1[0].add_move(MoveStats, data_dir, "Scratch")
 
-    team1[1].add_move(MoveStats, data_dir, "Leafage")
+    team1[1].add_move(MoveStats, data_dir, "Vine-Whip")
     team1[1].add_move(MoveStats, data_dir, "Tackle")
 
     #Team 2: Squirtle

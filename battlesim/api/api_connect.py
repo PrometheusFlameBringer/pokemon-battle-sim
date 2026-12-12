@@ -21,6 +21,7 @@ class APIConnect:
             return {}
 
     def save(self,filename,info):
+        filename = self.set_path(filename)
         with open(filename, "w") as f:
             json.dump(info, f)
 
@@ -117,11 +118,8 @@ class MoveStats(APIConnect):
         
         url = f"https://pokeapi.co/api/v2/move/{self.move}/"
         
-        try:
-            response = requests.get(url)
-        except:
-            print("fail")
-
+        response = requests.get(url)
+        
         if response.status_code == 200:
             data = response.json()
             self.move = data['name']
