@@ -1,9 +1,26 @@
 const pokemon = document.querySelectorAll('.pokemon_container');
 const moves = document.querySelectorAll('.move');
 
-for (let i = 0; i < moves.length; i++) {
-    const move = moves[i];
-    move.addEventListener('click', async () => {
-        
-    });
+async function setPokemon(team, num) {
+    const cont = pokemon[team-1];
+    const response = await fetch(`/poke/${team}/${num}`);
+    const pokeData = await response.json();
+
+    cont.querySelector('h1').innerHTML = pokeData.name;
+    cont.querySelector('img').src = pokeData.sprite;
+    
+    if (team === 2) {
+        for (let i = 0; i < moves.length; i++) {
+            const move = moves[i];
+            const moveName = pokeData.moves[i];
+            if (moveName === undefined) {
+                move.innerHTML = "None";
+            } else {
+                move.innerHTML = moveName;
+            }
+        }
+    }
 }
+
+setPokemon(1,0);
+setPokemon(2,0);

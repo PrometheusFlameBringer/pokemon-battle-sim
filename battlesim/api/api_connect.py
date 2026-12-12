@@ -25,8 +25,8 @@ class APIConnect:
             json.dump(info, f)
 
 class PokemonBase(APIConnect):
-    def __init__(self,species:str,data_dir):
-        super.__init__(data_dir)
+    def __init__(self, species:str, data_dir):
+        super().__init__(data_dir)
         self.species = species.lower()
         self.battleset = {}
         self.moveset = {}
@@ -99,7 +99,8 @@ class PokemonBase(APIConnect):
         return self.battleset["types"]
 
 class MoveStats(APIConnect):
-    def __init__(self, move:str, user):
+    def __init__(self, move:str, user, data_dir):
+        super().__init__(data_dir)
         self.move = move.lower()
         self.moveset = None
         if self.valid_user(user):
