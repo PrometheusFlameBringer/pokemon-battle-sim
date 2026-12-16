@@ -15,3 +15,7 @@ def get_pokemon(team,num):
         data['sprite'] = data['sprite']['back_default']
     
     return jsonify(data)
+
+@simulator.route('/move/<name>')
+def use_move(name):
+    pass

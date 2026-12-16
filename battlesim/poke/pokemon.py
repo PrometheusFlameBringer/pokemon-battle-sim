@@ -1,3 +1,5 @@
+import random
+
 class Pokemon:
     def __init__(self, species, level, name = ""):
         self.name = name
@@ -12,6 +14,7 @@ class Pokemon:
 
     def get_info(self):
         return  {'name':self.name if self.name != "" else self.species.species,
+                 'species':self.species.species.title(),
                  'sprite':self.species.spriteset,
                  'moves':[i.stats.move.title() for i in self.moves],
                  'max_hp': self.get_maxHP(),
@@ -74,6 +77,15 @@ class Pokemon:
 
     def get_move(self, i):
         return self.moves[i]
+
+    def if_hit(self, i):
+        move = self.get_move(i)
+        hit = random.randrange(1, 101)
+
+        if move.get_accuracy() > hit:
+            return False
+
+        return True        
 
     #Battle
     def get_currHP(self):

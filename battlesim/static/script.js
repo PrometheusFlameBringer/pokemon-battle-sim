@@ -6,7 +6,7 @@ async function setPokemon(team, num) {
     const response = await fetch(`/poke/${team}/${num}`);
     const pokeData = await response.json();
 
-    cont.querySelector('h1').innerHTML = pokeData.name;
+    cont.querySelector('h1').innerHTML = team === 2 ? pokeData.name : pokeData.species;
     cont.querySelector('img').src = pokeData.sprite;
     const hp = pokeData.cur_hp/pokeData.max_hp;
     cont.querySelector('.health_fill').style.setProperty('width', `${hp*100}%`);
