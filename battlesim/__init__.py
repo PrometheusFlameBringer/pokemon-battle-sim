@@ -12,9 +12,9 @@ def create_app():
 
     from .api.api_connect import PokemonBase, MoveStats
     from .poke.pokemon import Pokemon
-    from .stage.routes import simulator
+    from .routes import main
 
-    app.register_blueprint(simulator)
+    app.register_blueprint(main)
 
     team1,team2 = [Pokemon(PokemonBase("Charmander", data_dir), 100, "Red"), Pokemon(PokemonBase("Bulbasaur", data_dir), 100, "Green")], [Pokemon(PokemonBase("Squirtle", data_dir), 100, "Blue")]
 
@@ -31,5 +31,7 @@ def create_app():
 
     app.team1 = team1
     app.team2 = team2
+    app.poke1 = team1[0]
+    app.poke2 = team2[0]
     
     return app
