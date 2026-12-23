@@ -31,7 +31,6 @@ def create_app():
 
     app.team1 = team1
     app.team2 = team2
-    app.poke1 = team1[0]
-    app.poke2 = team2[0]
+    app.pokes = [team1[0],team2[0]]
     
     return app

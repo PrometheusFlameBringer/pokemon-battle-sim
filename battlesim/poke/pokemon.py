@@ -82,7 +82,7 @@ class Pokemon:
         move = self.get_move(i)
         hit = random.randrange(1, 101)
 
-        if move.get_accuracy() > hit:
+        if move.get_accuracy() <= hit:
             return False
 
         return True        

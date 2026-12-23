@@ -16,13 +16,24 @@ async function setPokemon(team, num) {
         for (let i = 0; i < moves.length; i++) {
             const move = moves[i];
             const moveName = pokeData.moves[i];
+
             if (moveName === undefined) {
                 move.innerHTML = "None";
             } else {
                 move.innerHTML = moveName;
             }
+
+            move.addEventListener("click",() => useMove(i));
         }
     }
+}
+
+async function useMove(id) {
+    const response = await fetch(`/move/1/${id}`);
+    const out = await response.text();
+    const text_cont = document.querySelector('.text_container');
+
+    text_cont.innerHTML = out;
 }
 
 setPokemon(1,0);
