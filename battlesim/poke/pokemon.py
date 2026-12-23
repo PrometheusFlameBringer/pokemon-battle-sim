@@ -78,6 +78,9 @@ class Pokemon:
     def get_move(self, i):
         return self.moves[i]
 
+    def get_random_move(self):
+        return self.get_move(random.randrange(0,len(self.get_moves())))
+
     def if_hit(self, i):
         move = self.get_move(i)
         hit = random.randrange(1, 101)

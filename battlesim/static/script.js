@@ -29,7 +29,7 @@ async function setPokemon(team, num) {
 }
 
 async function useMove(id) {
-    const response = await fetch(`/move/1/${id}`);
+    const response = await fetch(`/move/${id}`);
     const out = await response.text();
     const text_cont = document.querySelector('.text_container');
 

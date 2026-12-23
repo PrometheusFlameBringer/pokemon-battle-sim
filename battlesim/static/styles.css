@@ -83,6 +83,7 @@ p{
     left: 0;
     width: 50%;
     height: 100%;
+    padding: 1vw;
     box-sizing: border-box;
     overflow-y: auto;       
     overflow-wrap: anywhere; 
