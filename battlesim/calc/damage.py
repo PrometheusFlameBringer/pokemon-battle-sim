@@ -1,10 +1,11 @@
+from .typechart import TypeChart
 import random
 
 class Damage:
-    def __init__(self, attacker, defender, typeChart):
+    def __init__(self, attacker, defender):
         self.attacker = attacker
         self.defender = defender
-        self.typeChart = typeChart
+        self.typeChart = TypeChart
 
     def calculate_damage(self, move, other = 1):
         #Declare values

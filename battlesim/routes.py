@@ -1,4 +1,6 @@
 from flask import Blueprint, current_app, jsonify
+from .calc.damage import Damage
+import random
 
 main = Blueprint('main',__name__)
 
@@ -12,9 +14,60 @@ def get_pokemon(team,num):
     
     return jsonify(data)
 
+@main.route('/hp/<team>/<num>')
+def get_hp(team,num):
+    team = int(team)
+    poke = (current_app.team1 if team == 1 else current_app.team2)[int(num)]
+    data = poke.get_info()['cur_hp']
+
+    return jsonify(data)
+
 @main.route('/move/<move>')
 def use_move(move):
+    out = []
     move0 = current_app.pokes[0].get_random_move()
     move1 = current_app.pokes[1].get_move(int(move))
 
-    return f"{move0.}"
+    moveQueue = set_queue(set_prio([move0,move1]))
+
+    for i in moveQueue:
+        user, target = current_app.pokes if i == move0 else current_app.pokes[::-1]
+        i.set_user(user)
+        i.set_target(target)
+
+        out.append(f"{user.name if user == current_app.pokes[1] else user.species.species.title()} used {i.stats.move.title()}.")
+
+        if i.if_hit():
+            dmg = Damage(user,target).calculate_damage(i)
+            target.dmg(dmg)
+        else:
+            out.append("It missed.")
+
+        out.append(0)
+
+
+    return 
+
+def set_prio(moves):
+    out = {}
+
+    for i in range(2):
+        prio = moves[i].get_priority()
+        spd = current_app.pokes[i].get_stat("Spd")
+
+        if prio not in list(out.keys()): #Check if priority has value
+            out[prio] = {spd:[moves[i]]}
+            continue
+
+        if spd not in list(out[prio].keys()): #Check if Speed has value
+            out[prio] = [moves[i]]
+            continue
+
+        out[prio][spd].append(moves[i])
+        random.shuffle(out[prio][spd])
+
+    return out
+
+def set_queue(moves):
+    return [move for prio in sorted(moves, reverse=True) for move in moves[prio]]
+    

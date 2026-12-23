@@ -1,5 +1,6 @@
 const pokemon = document.querySelectorAll('.pokemon_container');
 const moves = document.querySelectorAll('.move');
+const text_cont = document.querySelector('.text_container');
 
 async function setPokemon(team, num) {
     const cont = pokemon[team-1];
@@ -30,10 +31,9 @@ async function setPokemon(team, num) {
 
 async function useMove(id) {
     const response = await fetch(`/move/${id}`);
-    const out = await response.text();
-    const text_cont = document.querySelector('.text_container');
+    const out = await response.json();
 
-    text_cont.innerHTML = out;
+    
 }
 
 setPokemon(1,0);

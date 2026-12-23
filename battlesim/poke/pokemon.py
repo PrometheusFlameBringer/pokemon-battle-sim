@@ -79,16 +79,7 @@ class Pokemon:
         return self.moves[i]
 
     def get_random_move(self):
-        return self.get_move(random.randrange(0,len(self.get_moves())))
-
-    def if_hit(self, i):
-        move = self.get_move(i)
-        hit = random.randrange(1, 101)
-
-        if move.get_accuracy() <= hit:
-            return False
-
-        return True        
+        return self.get_move(random.randrange(0,len(self.get_moves())))        
 
     #Battle
     def get_currHP(self):
@@ -204,6 +195,11 @@ class Move:
 
     def set_target(self, x):
         self.target = x
+
+    def if_hit(self):
+        hit = random.randrange(1, 101)
+
+        return self.get_accuracy() > hit
 
 class PokeStats:
     def __init__(self):
