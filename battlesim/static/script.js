@@ -71,6 +71,10 @@ async function useMove(id) {
             await waitForDivClick(text_cont);
             continue;            
         }
+
+        if (i.split(" ")[-1]==="fainted."){
+        set pokemon(0,1);
+        }
         text_cont.innerHTML = i;
         
         await waitForDivClick(text_cont);
