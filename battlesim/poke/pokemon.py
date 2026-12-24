@@ -99,6 +99,9 @@ class Pokemon:
         if self.currHP < 0:
             self.currHP = 0
 
+    def is_dead(self):
+        return self.currHP <= 0
+
     #Error Handling
     def num_check(self, i):
             out = 0

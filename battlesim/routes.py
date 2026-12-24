@@ -4,10 +4,12 @@ import random
 
 main = Blueprint('main',__name__)
 
+# Battle Screen
 @main.route('/')
 def start():
     return render_template('battle.html')
 
+# Get Pokemon
 @main.route('/poke/<team>/<num>')
 def get_pokemon(team,num):
     team = int(team)
@@ -18,6 +20,7 @@ def get_pokemon(team,num):
     
     return jsonify(data)
 
+# Get HP
 @main.route('/hp/<team>')
 def get_hp(team):
     team = int(team)
@@ -27,6 +30,7 @@ def get_hp(team):
 
     return jsonify(data)
 
+# Use Move
 @main.route('/move/<move>')
 def use_move(move):
     out = []
@@ -48,10 +52,15 @@ def use_move(move):
         else:
             out.append("It missed.")
 
+        if target.is_dead():
+            out.append(f"{target.name if target == current_app.pokes[1] else target.species.species.title()} has fainted.")
+            break
+
         out.append((0 if user == current_app.pokes[1] else 1))
 
     return jsonify(out)
 
+# Move Queue setup
 def set_prio(moves):
     out = {}
 
