@@ -14,6 +14,8 @@ async function setPokemon(team, num) {
     
     if (team === 2) {
         cont.querySelector('p').innerHTML = `${pokeData.cur_hp}/${pokeData.max_hp}`;
+        text_cont.innerHTML = `What will ${pokeData.name} do?`;
+
         for (let i = 0; i < moves.length; i++) {
             const move = moves[i];
             const moveName = pokeData.moves[i];
@@ -29,11 +31,57 @@ async function setPokemon(team, num) {
     }
 }
 
+async function updateHP(team) {
+    const response = await fetch(`hp/${team}`);
+    const data = await response.json();
+    const cont = pokemon[team];
+    
+    cont.querySelector('.health_fill').style.setProperty('width', `${(data.cur_hp/data.max_hp)*100}%`);
+
+    if (team === 1) {
+        cont.querySelector('p').innerHTML = `${data.cur_hp}/${data.max_hp}`;
+    }
+}
+
+function waitForClick(element) {
+  return new Promise(resolve => {
+    element.addEventListener('click', resolve, { once: true });
+  });
+}
+
+async function waitForDivClick(div) {
+  div.style.pointerEvents = 'auto';
+  await waitForClick(div);
+  div.style.pointerEvents = 'none';
+}
+
 async function useMove(id) {
     const response = await fetch(`/move/${id}`);
     const out = await response.json();
 
+    for (let i = 0; i < moves.length; i++) {
+        const move = moves[i];
+        move.removeEventListener('click',()=>useMove(i));
+    }
+
+    for (let x = 0; x < out.length; x++) {
+        const i = out[x];
+        if (Number.isInteger(i)) {
+            updateHP(i);
+            await waitForDivClick(text_cont);
+            continue;            
+        }
+        text_cont.innerHTML = i;
+        
+        await waitForDivClick(text_cont);
+    }
     
+    text_cont.innerHTML = `What will ${pokemon[1].querySelector('h1').innerHTML} do?`;
+
+    for (let i = 0; i < moves.length; i++) {
+        const move = moves[i];
+        move.addEventListener('click',()=>useMove(i));
+    }
 }
 
 setPokemon(1,0);

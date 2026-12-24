@@ -14,11 +14,12 @@ def get_pokemon(team,num):
     
     return jsonify(data)
 
-@main.route('/hp/<team>/<num>')
-def get_hp(team,num):
+@main.route('/hp/<team>')
+def get_hp(team):
     team = int(team)
-    poke = (current_app.team1 if team == 1 else current_app.team2)[int(num)]
-    data = poke.get_info()['cur_hp']
+    poke = current_app.pokes[int(team)]
+    data = poke.get_info()
+    data = {k:data[k] for k in ['cur_hp','max_hp']}
 
     return jsonify(data)
 
@@ -43,31 +44,41 @@ def use_move(move):
         else:
             out.append("It missed.")
 
-        out.append(0)
+        out.append((0 if user == current_app.pokes[1] else 1))
 
-
-    return 
+    return jsonify(out)
 
 def set_prio(moves):
     out = {}
 
     for i in range(2):
         prio = moves[i].get_priority()
-        spd = current_app.pokes[i].get_stat("Spd")
+        spd = current_app.pokes[i].get_stat("speed")
 
         if prio not in list(out.keys()): #Check if priority has value
             out[prio] = {spd:[moves[i]]}
             continue
 
         if spd not in list(out[prio].keys()): #Check if Speed has value
-            out[prio] = [moves[i]]
+            out[prio][spd] = [moves[i]]
             continue
 
         out[prio][spd].append(moves[i])
         random.shuffle(out[prio][spd])
-
+    
     return out
 
 def set_queue(moves):
-    return [move for prio in sorted(moves, reverse=True) for move in moves[prio]]
-    
+    if isinstance(moves, dict):
+        result = []
+        for key in sorted(moves, reverse=True):
+            result.extend(set_queue(moves[key]))
+        return result
+
+    if isinstance(moves, list):
+        result = []
+        for item in moves:
+            result.extend(set_queue(item))
+        return result
+
+    return [moves]
