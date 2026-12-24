@@ -1,8 +1,12 @@
-from flask import Blueprint, current_app, jsonify
+from flask import Blueprint, current_app, jsonify, render_template
 from .calc.damage import Damage
 import random
 
 main = Blueprint('main',__name__)
+
+@main.route('/')
+def start():
+    return render_template('battle.html')
 
 @main.route('/poke/<team>/<num>')
 def get_pokemon(team,num):

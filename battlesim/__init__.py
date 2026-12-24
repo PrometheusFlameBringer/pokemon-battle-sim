@@ -1,14 +1,10 @@
 import os
-from flask import Flask, render_template
+from flask import Flask
 
 def create_app():
     app = Flask(__name__)
 
     data_dir = os.path.join(app.root_path, "data")
-    
-    @app.route("/")
-    def main():
-        return render_template("index.html")
 
     from .api.api_connect import PokemonBase, MoveStats
     from .poke.pokemon import Pokemon
