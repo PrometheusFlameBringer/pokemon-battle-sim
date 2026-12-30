@@ -79,19 +79,19 @@ async function updateHP(team) {
 }
 
 function waitForClick(element) {
-  return new Promise(resolve => {
-    element.addEventListener('click', resolve, { once: true });
-  });
+    return new Promise(resolve => {
+        element.addEventListener('click', resolve, { once: true });
+    });
 }
 
 async function waitForDivClick(div) {
-  div.style.pointerEvents = 'auto';
-  await waitForClick(div);
-  div.style.pointerEvents = 'none';
+    div.style.pointerEvents = 'auto';
+    await waitForClick(div);
+    div.style.pointerEvents = 'none';
 }
 
 function waitForTransition(el) {
-  return Promise.allSettled(el.getAnimations().map(a => a.finished));
+    return Promise.allSettled(el.getAnimations().map(a => a.finished));
 }
 
 async function useMove(id) {

@@ -13,18 +13,21 @@ def create_app():
 
     [app.register_blueprint(i) for i in [main, poke]]
 
-    team1,team2 = [Pokemon(PokemonBase("Charmander", data_dir), 100, "Red"), Pokemon(PokemonBase("Bulbasaur", data_dir), 100, "Green")], [Pokemon(PokemonBase("Squirtle", data_dir), 100, "Blue")]
+    team1,team2 = [Pokemon(PokemonBase("Charmander", data_dir), 100, "Red"), Pokemon(PokemonBase("Bulbasaur", data_dir), 100, "Green")], [Pokemon(PokemonBase("Squirtle", data_dir), 100, "Blue"), Pokemon(PokemonBase("Fuecoco", data_dir), 100, "Blood")]
 
-    #Team 1: Charmander
+    #Team 1:
     team1[0].add_move(MoveStats, data_dir, "Ember")
     team1[0].add_move(MoveStats, data_dir, "Scratch")
 
     team1[1].add_move(MoveStats, data_dir, "Vine-Whip")
     team1[1].add_move(MoveStats, data_dir, "Tackle")
 
-    #Team 2: Squirtle
+    #Team 2
     team2[0].add_move(MoveStats, data_dir, "Bubble")
     team2[0].add_move(MoveStats, data_dir, "Tackle")
+
+    team1[0].add_move(MoveStats, data_dir, "Ember")
+    team1[0].add_move(MoveStats, data_dir, "Tackle")
 
     app.team1 = team1
     app.team2 = team2
