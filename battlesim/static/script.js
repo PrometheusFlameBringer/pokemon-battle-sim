@@ -42,7 +42,7 @@ async function setPokemon2(pokeData, cont, user) {
     cont.querySelector('h1').innerHTML = user ? pokeData.name : pokeData.species;
     const hp = pokeData.cur_hp/pokeData.max_hp;
     cont.querySelector('.health_fill').style.setProperty('width', `${hp*100}%`);
-    await setPokeSprite(pokeData.sprite, cont.querySelector('img'));
+    setPokeSprite(pokeData.sprite, cont.querySelector('img'));
     
     if (user) {
         cont.querySelector('p').innerHTML = `${pokeData.cur_hp}/${pokeData.max_hp}`;

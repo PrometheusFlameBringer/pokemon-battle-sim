@@ -1,5 +1,5 @@
-import os
 from flask import Flask
+import os
 
 def create_app():
     app = Flask(__name__)
@@ -9,8 +9,9 @@ def create_app():
     from .api.api_connect import PokemonBase, MoveStats
     from .poke.pokemon import Pokemon
     from .routes import app as main
+    from .poke.routes import app as poke
 
-    app.register_blueprint(main)
+    [app.register_blueprint(i) for i in [main, poke]]
 
     team1,team2 = [Pokemon(PokemonBase("Charmander", data_dir), 100, "Red"), Pokemon(PokemonBase("Bulbasaur", data_dir), 100, "Green")], [Pokemon(PokemonBase("Squirtle", data_dir), 100, "Blue")]
 
