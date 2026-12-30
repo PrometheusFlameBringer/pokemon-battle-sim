@@ -8,7 +8,7 @@ def create_app():
 
     from .api.api_connect import PokemonBase, MoveStats
     from .poke.pokemon import Pokemon
-    from .routes import main
+    from .routes import app as main
 
     app.register_blueprint(main)
 

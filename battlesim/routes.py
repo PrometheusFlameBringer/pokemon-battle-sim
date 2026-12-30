@@ -2,26 +2,43 @@ from flask import Blueprint, current_app, jsonify, render_template
 from .calc.damage import Damage
 import random
 
-main = Blueprint('main',__name__)
+app = Blueprint('main',__name__)
 
 # Battle Screen
-@main.route('/')
+@app.route('/')
 def start():
     return render_template('battle.html')
 
 # Get Pokemon
-@main.route('/poke/<team>/<num>')
+@app.route('/poke/<team>/<num>')
 def get_pokemon(team,num):
-    team = int(team)
-    poke = (current_app.team1 if team == 1 else current_app.team2)[int(num)]
+    team = bool(int(team))
+    poke = (current_app.team2 if team else current_app.team1)[int(num)]
     data = poke.get_info()
-    data['sprite'] = data['sprite']['front_default' if team == 1 else 'back_default']
-    current_app.pokes[0 if team == 1 else 1] = poke
+    data['sprite'] = data['sprite'][f'{'back' if team else 'front'}_default']
+    current_app.pokes[int(team)] = poke
     
     return jsonify(data)
 
+@app.route('/poke/next/<team>')
+def get_next_poke(team):
+    team = int(team)
+    is_user = bool(team)
+
+    poke = (current_app.team2 if team else current_app.team1)
+    for i in poke:
+        if not i.is_dead():
+            poke = i
+            break
+
+    data = poke.get_info()
+    data['sprite'] = data['sprite'][f'{'back' if is_user else 'front'}_default']
+    current_app.pokes[team] = poke
+
+    return jsonify(data)
+
 # Get HP
-@main.route('/hp/<team>')
+@app.route('/hp/<team>')
 def get_hp(team):
     team = int(team)
     poke = current_app.pokes[int(team)]
@@ -31,7 +48,7 @@ def get_hp(team):
     return jsonify(data)
 
 # Use Move
-@main.route('/move/<move>')
+@app.route('/move/<move>')
 def use_move(move):
     out = []
     move0 = current_app.pokes[0].get_random_move()
@@ -52,11 +69,12 @@ def use_move(move):
         else:
             out.append("It missed.")
 
-        if target.is_dead():
-            out.append(f"{target.name if target == current_app.pokes[1] else target.species.species.title()} has fainted.")
-            break
-
         out.append((0 if user == current_app.pokes[1] else 1))
+
+        if target.is_dead():
+            is_user = target == current_app.pokes[1]
+            out.append([f"{target.name if is_user else target.species.species.title()} has fainted.", is_user])
+            break
 
     return jsonify(out)
 
