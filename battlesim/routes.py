@@ -1,5 +1,6 @@
 from flask import Blueprint, current_app, jsonify, render_template
 from .calc.damage import Damage
+from .moves import MoveFuncs
 import random
 
 app = Blueprint('main',__name__)
@@ -54,7 +55,7 @@ def use_move(move):
     move0 = current_app.pokes[0].get_random_move()
     move1 = current_app.pokes[1].get_move(int(move))
 
-    moveQueue = set_queue(set_prio([move0,move1]))
+    moveQueue = MoveFuncs([move0,move1], current_app.pokes)
 
     for i in moveQueue:
         user, target = current_app.pokes if i == move0 else current_app.pokes[::-1]
@@ -77,39 +78,3 @@ def use_move(move):
             break
 
     return jsonify(out)
-
-# Move Queue setup
-def set_prio(moves):
-    out = {}
-
-    for i in range(2):
-        prio = moves[i].get_priority()
-        spd = current_app.pokes[i].get_stat("speed")
-
-        if prio not in list(out.keys()): #Check if priority has value
-            out[prio] = {spd:[moves[i]]}
-            continue
-
-        if spd not in list(out[prio].keys()): #Check if Speed has value
-            out[prio][spd] = [moves[i]]
-            continue
-
-        out[prio][spd].append(moves[i])
-        random.shuffle(out[prio][spd])
-    
-    return out
-
-def set_queue(moves):
-    if isinstance(moves, dict):
-        result = []
-        for key in sorted(moves, reverse=True):
-            result.extend(set_queue(moves[key]))
-        return result
-
-    if isinstance(moves, list):
-        result = []
-        for item in moves:
-            result.extend(set_queue(item))
-        return result
-
-    return [moves]

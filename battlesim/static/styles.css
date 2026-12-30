@@ -62,7 +62,6 @@ body{
     width: 100%;
     object-fit: cover;
     opacity: 0;
-    border: 0;
 }
 
 #pokemon_a .img_box{
